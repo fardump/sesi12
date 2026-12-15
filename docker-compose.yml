@@ -53,9 +53,9 @@ services:
     environment:
       SPRING_PROFILES_ACTIVE: docker
       # Default: container "db". Override di .env untuk PostgreSQL di host.
-      DB_URL: ${DB_URL:-jdbc:postgresql://db:5432/${DB_NAME:-book_db}}
-      DB_USER: ${DB_USER:-postgres}
-      DB_PASS: ${DB_PASS:-postgres}
+      DB_URL: ${DB_URL:-jdbc:postgresql://db:5432/${DB_NAME:-book_db_farkhan}}
+      DB_USER: ${DB_USER:-farkhan}
+      DB_PASS: ${DB_PASS:-AutoChem@!2026}
       TRACING_SAMPLING: ${TRACING_SAMPLING:-0.1}
       OTLP_TRACING_ENABLED: ${OTLP_TRACING_ENABLED:-false}                              # dev: true
       OTLP_TRACING_ENDPOINT: ${OTLP_TRACING_ENDPOINT:-http://localhost:4318/v1/traces}  # dev: Alloy di host.docker.internal:4318
