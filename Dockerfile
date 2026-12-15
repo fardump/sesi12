@@ -46,7 +46,7 @@ COPY --from=build --chown=app:app /src/target/extracted/snapshot-dependencies/ .
 COPY --from=build --chown=app:app /src/target/extracted/application/ ./
 USER app
 
-EXPOSE 8080
+EXPOSE 8087
 
 # MaxRAMPercentage -> heap mengikuti limit memori container (hindari OOMKilled)
 # UseG1GC -> tanpa flag ini JVM memilih Serial GC bila memori container < ~1.8 GB / CPU < 2 (ergonomics)
