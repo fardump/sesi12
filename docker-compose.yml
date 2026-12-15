@@ -10,7 +10,7 @@
 #   - Lokal / CI : COMPOSE_PROFILES=local-db (default di .env.example)
 #                  -> service "db" (PostgreSQL container) ikut dijalankan
 #   - Dev server : PostgreSQL sudah terinstall di host -> tanpa profile local-db
-#                  dan set DB_URL=jdbc:postgresql://host.docker.internal:5433/<db>
+#                  dan set DB_URL=jdbc:postgresql://host.docker.internal:5432/<db>
 #
 # Observability (Prometheus + Grafana): profile "observability".
 #   - Lokal / CI : COMPOSE_PROFILES=local-db,observability
@@ -27,7 +27,7 @@ services:
     environment:
       POSTGRES_DB: ${DB_NAME:-book_db}
       POSTGRES_USER: ${DB_USER:-postgres}
-      POSTGRES_PASSWORD: ${DB_PASS:postgres}
+      POSTGRES_PASSWORD: ${DB_PASS:-}
     volumes:
       # PostgreSQL 18+: mount di /var/lib/postgresql (data di subfolder per versi, mis. 19/docker)
       - pgdata:/var/lib/postgresql
@@ -38,7 +38,7 @@ services:
       retries: 10
     # Port DB TIDAK diekspos ke publik; hanya localhost untuk debugging
     ports:
-      - "127.0.0.1:${DB_HOST_PORT:-5433}:5433"
+      - "127.0.0.1:${DB_HOST_PORT:-5432}:5432"
     networks: [ backend ]
 
   api:
@@ -53,9 +53,9 @@ services:
     environment:
       SPRING_PROFILES_ACTIVE: docker
       # Default: container "db". Override di .env untuk PostgreSQL di host.
-      DB_URL: ${DB_URL:-jdbc:postgresql://db:5433/${DB_NAME:-book_db}}
+      DB_URL: ${DB_URL:-jdbc:postgresql://db:5432/${DB_NAME:-book_db}}
       DB_USER: ${DB_USER:-postgres}
-      DB_PASS: ${DB_PASS:-}
+      DB_PASS: ${DB_PASS:-postgres}
       TRACING_SAMPLING: ${TRACING_SAMPLING:-0.1}
       OTLP_TRACING_ENABLED: ${OTLP_TRACING_ENABLED:-false}                              # dev: true
       OTLP_TRACING_ENDPOINT: ${OTLP_TRACING_ENDPOINT:-http://localhost:4318/v1/traces}  # dev: Alloy di host.docker.internal:4318

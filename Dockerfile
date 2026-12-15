@@ -32,7 +32,7 @@ LABEL org.opencontainers.image.title="book-service" \
       org.opencontainers.image.description="Book REST API - Sesi 12 Docker, CI/CD & Observability" \
       org.opencontainers.image.version="${VERSION}" \
       org.opencontainers.image.revision="${REVISION}" \
-      org.opencontainers.image.authors="hendisantika"
+      org.opencontainers.image.authors="fardump"
 
 WORKDIR /app
 # Patch paket OS (temuan Trivy: busybox/openssl HIGH yang sudah ada fix-nya),
@@ -46,7 +46,7 @@ COPY --from=build --chown=app:app /src/target/extracted/snapshot-dependencies/ .
 COPY --from=build --chown=app:app /src/target/extracted/application/ ./
 USER app
 
-EXPOSE 8085
+EXPOSE 8080
 
 # MaxRAMPercentage -> heap mengikuti limit memori container (hindari OOMKilled)
 # UseG1GC -> tanpa flag ini JVM memilih Serial GC bila memori container < ~1.8 GB / CPU < 2 (ergonomics)
