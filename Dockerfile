@@ -26,7 +26,7 @@ ARG VERSION=dev
 ARG REVISION=unknown
 ARG BRANCH=unknown
 # URL repo -> GHCR otomatis menautkan package ke repository (akses tulis untuk GITHUB_TOKEN)
-ARG SOURCE=https://github.com/hendisantika/belajar-sesi12
+ARG SOURCE=https://github.com/fardump/sesi12
 LABEL org.opencontainers.image.title="book-service" \
       org.opencontainers.image.source="${SOURCE}" \
       org.opencontainers.image.description="Book REST API - Sesi 12 Docker, CI/CD & Observability" \
