@@ -4,7 +4,7 @@
 # =====================================================================
 spring:
   application:
-    name: book-service
+    name: farkhan-book-service
   # Database (override via DB_URL / DB_USER / DB_PASS)
   datasource:
     url: ${DB_URL:jdbc:postgresql://localhost:5432/book_db}

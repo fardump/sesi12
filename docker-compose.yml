@@ -70,7 +70,7 @@ services:
     extra_hosts:
       - "host.docker.internal:host-gateway"   # akses PostgreSQL yang terinstall di host
     healthcheck:
-      test: [ "CMD-SHELL", "wget -qO- http://127.0.0.1:8080/actuator/health/readiness | grep -q UP" ]
+      test: [ "CMD-SHELL", "wget -qO- http://127.0.0.1:8087/actuator/health/readiness | grep -q UP" ]
       interval: 10s
       timeout: 3s
       start_period: 40s

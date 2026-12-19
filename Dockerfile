@@ -22,12 +22,12 @@ RUN java -Djarmode=tools -jar target/app.jar extract --layers --launcher --desti
 # ---- runtime stage (image kecil, tanpa JDK & Maven) ----
 FROM eclipse-temurin:25-jre-alpine AS runtime
 
-ARG VERSION=dev
+ARG VERSION=development
 ARG REVISION=unknown
 ARG BRANCH=unknown
 # URL repo -> GHCR otomatis menautkan package ke repository (akses tulis untuk GITHUB_TOKEN)
 ARG SOURCE=https://github.com/fardump/sesi12
-LABEL org.opencontainers.image.title="book-service" \
+LABEL org.opencontainers.image.title="farkhan-book-service" \
       org.opencontainers.image.source="${SOURCE}" \
       org.opencontainers.image.description="Book REST API - Sesi 12 Docker, CI/CD & Observability" \
       org.opencontainers.image.version="${VERSION}" \
@@ -60,6 +60,6 @@ ENV JAVA_TOOL_OPTIONS="-XX:+UseG1GC -XX:MaxRAMPercentage=75 -XX:+ExitOnOutOfMemo
 
 # Liveness probe untuk `docker ps` / Compose (busybox wget tersedia di alpine)
 HEALTHCHECK --interval=10s --timeout=3s --start-period=40s --retries=5 \
-  CMD wget -qO- http://127.0.0.1:8080/actuator/health/liveness | grep -q '"UP"' || exit 1
+  CMD wget -qO- http://127.0.0.1:8087/actuator/health/liveness | grep -q '"UP"' || exit 1
 
 ENTRYPOINT ["java", "org.springframework.boot.loader.launch.JarLauncher"]
