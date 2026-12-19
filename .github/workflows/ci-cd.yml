@@ -194,7 +194,7 @@ jobs:
           echo "${{ secrets.DEPLOY_KNOWN_HOSTS }}" > ~/.ssh/known_hosts
           # Opsi ssh/scp: tanpa prompt password, deteksi koneksi putus
           printf 'Host *\n  IdentityFile ~/.ssh/id_deploy\n  IdentitiesOnly yes\n  BatchMode yes\n  ServerAliveInterval 30\n  ServerAliveCountMax 4\n  ConnectTimeout 15\n' > ~/.ssh/config
-          chmod 600 ~/.ssh/config
+          chmod 600 ~/.ssh/config 
 
       - name: Copy compose & config ke server
         run: |
