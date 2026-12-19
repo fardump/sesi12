@@ -82,7 +82,7 @@ services:
           cpus: "1.0"
     # Hanya localhost (actuator & debugging); traffic publik lewat gateway
     ports:
-      - "127.0.0.1:${API_HOST_PORT:-8081}:8080"
+      - "127.0.0.1:${API_HOST_PORT:-8081}:8087"
     networks: [ backend ]
 
   gateway:
